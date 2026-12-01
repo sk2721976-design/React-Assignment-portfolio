@@ -1,0 +1,271 @@
+/* Base Page Styles */
+.contact-page-wrapper {
+  min-height: 100vh;
+  background-color: #60a5fa;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  overflow: hidden;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* Decorative Background Elements */
+.decor-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.decor-shape {
+  position: absolute;
+  background-color: #ffffff;
+  transform: rotate(-25deg);
+}
+
+.shape-top {
+  top: -30%;
+  left: -10%;
+  width: 60%;
+  height: 70%;
+}
+
+.shape-bottom {
+  bottom: -30%;
+  right: -10%;
+  width: 50%;
+  height: 60%;
+}
+
+/* Main Content Card */
+.main-card {
+  position: relative;
+  width: 100%;
+  max-width: 950px;
+  background-color: #ffffff;
+  border-radius: 2rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  z-index: 10;
+  margin-top: 2rem;
+}
+
+/* Left Section (Image & Card) */
+.left-section {
+  position: relative;
+  width: 100%;
+  height: 350px;
+}
+
+.office-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 2rem 2rem 0 0;
+}
+
+.info-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #ffffff;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  box-shadow: 0 15px 40px -10px rgba(0, 0, 0, 0.15);
+  width: 85%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  z-index: 20;
+}
+
+.info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.icon-wrapper {
+  color: #2563eb; /* Blue-600 */
+  width: 24px;
+  height: 24px;
+  margin-top: 2px;
+}
+
+.info-content {
+  width: 100%;
+}
+
+.info-content h3 {
+  font-weight: 700;
+  color: #111827;
+  font-size: 1.125rem;
+  margin: 0 0 0.5rem 0;
+}
+
+.placeholder-line {
+  background-color: #e5e7eb;
+  height: 6px;
+  border-radius: 9999px;
+  margin-bottom: 8px;
+}
+
+.placeholder-line:last-child {
+  margin-bottom: 0;
+}
+
+.placeholder-line.short { width: 66%; }
+.placeholder-line.medium { width: 75%; }
+.placeholder-line.long { width: 100%; }
+
+/* Right Section (Form) */
+.right-section {
+  width: 100%;
+  padding: 6rem 2rem 2rem 2rem;
+  position: relative;
+}
+
+.jet-badge {
+  display: none;
+  position: absolute;
+  top: 3rem;
+  right: -2rem;
+  background-color: #3b82f6;
+  border-radius: 1rem;
+  width: 96px;
+  height: 96px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  color: #ffffff;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.jet-badge span {
+  font-size: 1.25rem;
+}
+
+.jet-badge small {
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+.right-section h2 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: #111827;
+  margin-top: 0;
+  margin-bottom: 2rem;
+}
+
+/* Form Styles */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: #374151;
+  margin-bottom: 0.5rem;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  background-color: #f4f6fb;
+  border: none;
+  border-radius: 0.75rem;
+  padding: 0.875rem 1rem;
+  color: #1f2937;
+  outline: none;
+  font-family: inherit;
+  box-sizing: border-box;
+  transition: box-shadow 0.2s;
+}
+
+.form-group textarea {
+  resize: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  box-shadow: 0 0 0 2px #60a5fa;
+}
+
+.submit-btn {
+  width: 100%;
+  background-color: #2a3441;
+  color: #ffffff;
+  font-weight: 500;
+  font-size: 1.125rem;
+  border-radius: 9999px;
+  border: none;
+  padding: 1rem 1.5rem;
+  margin-top: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.submit-btn:hover {
+  background-color: #1a222c;
+}
+
+/* Responsive Media Queries */
+@media (min-width: 768px) {
+  .contact-page-wrapper {
+    padding: 2rem;
+  }
+  
+  .main-card {
+    flex-direction: row;
+    margin-top: 0;
+  }
+
+  .left-section {
+    width: 45%;
+    height: auto;
+  }
+
+  .office-image {
+    border-radius: 2rem 0 0 2rem;
+  }
+
+  .info-card {
+    left: -2rem;
+    transform: translateY(-50%);
+    width: 280px;
+    padding: 2rem;
+  }
+
+  .right-section {
+    width: 55%;
+    padding: 3rem 3rem 3rem 4rem;
+  }
+
+  .jet-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+@media (min-width: 1024px) {
+  .right-section {
+    padding: 4rem;
+  }
+}

@@ -1,0 +1,223 @@
+/* Import a clean, modern font from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+/* CSS Variables for easy color management */
+:root {
+  --primary-color: #4f46e5; /* Modern Indigo */
+  --primary-hover: #4338ca;
+  --bg-color: #f3f4f6; /* Very light gray background */
+  --card-bg: #ffffff;
+  --text-main: #1f2937;
+  --text-muted: #4b5563;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  line-height: 1.6;
+}
+
+/* ============================
+   Navigation Bar
+============================ */
+nav {
+  background-color: var(--card-bg);
+  padding: 1.2rem 2rem;
+  display: flex;
+  justify-content: center;
+  gap: 8.5rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+nav a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+}
+
+nav a:hover {
+  color: var(--primary-color);
+  transform: translateY(-2px); /* Slight lift effect */
+}
+
+/* ============================
+   General Page Styling
+============================ */
+.page-container{
+  padding: 5rem 10rem;
+  max-width: 1250px;
+  margin: 5rem auto;
+  background-color: var(--card-bg);
+  border-radius: 12px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h2 {
+  font-size: 2.2rem;
+  margin-bottom: 1.5rem;
+  color: var(--text-main);
+  border-bottom: 3px solid var(--bg-color);
+  padding-bottom: 0.5rem;
+}
+
+/* Paragraphs in Contact/Pages */
+.page-container p {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+  /* border: 1px solid black; */
+  /* width: 120%; */
+}
+
+/* ============================
+   Home Page Layout
+============================ */
+.home-container {
+  display: flex;
+  align-items: center;
+  gap: 5rem;
+}
+
+/* Profile Picture Styling */
+.left-side img {
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  border: 5px solid white;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  margin-right: 20px;
+}
+
+.left-side img:hover {
+  transform: scale(1.03);
+  box-shadow: 0 15px 30px rgba(79, 70, 229, 0.25); /* Indigo glow on hover */
+}
+
+.right-side h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  color: var(--text-main);
+  letter-spacing: -1px;
+}
+
+.right-side p {
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+
+/* ============================
+   Lists (Projects & Services)
+============================ */
+ul {
+  list-style: none; /* Removes default bullets */
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+li {
+  background-color: var(--bg-color);
+  padding: 1.5rem;
+  border-radius: 8px;
+  border-left: 5px solid var(--primary-color);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease;
+}
+
+li:hover {
+  transform: translateX(8px); /* Slides slightly to the right on hover */
+}
+
+li strong {
+  color: var(--primary-color);
+  font-size: 1.2rem;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+/* ============================
+Responsive Mobile Design
+============================ */
+
+@media (max-width: 1000px) {
+  /* Stack navbar items closer together */
+  nav {
+    /* gap: 1.5rem; */
+    padding: 1rem;
+  }
+  
+  /* Make page container fit smaller screens */
+  .page-container {
+    margin: 1.5rem;
+    padding: 6rem 2rem ;
+  }
+
+  /* Stack Home page image and text vertically */
+  /* .home-container {
+    flex-direction: column;
+    text-align: center;
+    gap: 2rem;
+    }
+    
+    .right-side h1 {
+    font-size: 2.2rem;
+  }
+  
+  .left-side img {
+    width: 220px;
+    height: 220px;
+    } */
+}
+
+
+@media (max-width: 768px) {
+  /* Stack navbar items closer together */
+  nav {
+    gap:2rem;
+    padding: 1rem;
+  }
+  
+  /* Make page container fit smaller screens */
+  .page-container {
+    margin: 1.5rem;
+    padding: 5rem;
+  }
+
+  /* Stack Home page image and text vertically */
+  .home-container {
+    flex-direction: column;
+    text-align: center;
+    gap: 2rem;
+  }
+  
+  .right-side h1 {
+    font-size: 2.2rem;
+  }
+  
+  .left-side img {
+    width: 220px;
+    height: 220px;
+  }
+}
+
